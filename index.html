@@ -4,54 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayeem Agadi</title>
-<meta name="description" content="Nayeem Agadi: clinical prediction models, external validation and calibration, and explainable machine learning for healthcare. Belfast, UK.">
+<meta name="description" content="Nayeem Agadi: machine learning, deep learning and agentic AI. Models that hold up outside the lab.">
 <meta property="og:title" content="Nayeem Agadi">
-<meta property="og:description" content="Clinical prediction, external validation and explainable machine learning for healthcare.">
+<meta property="og:description" content="Machine learning, deep learning and agentic AI. Models that hold up outside the lab.">
 <meta property="og:image" content="https://nayeem-agadi.github.io/assets/img/aki_calibration.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main>
 
-<header>
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <p class="prompt"><span class="dollar">$</span> whoami<span class="cursor"></span></p>
   <h1>Nayeem Agadi</h1>
-  <p class="role">Data scientist and prospective PhD researcher &middot; Belfast, UK</p>
+  <p class="tagline">Data enthusiast. I build models, then try to break them.</p>
+  <p class="lede">Most models look brilliant on the data they were trained on. I care about what happens next: a new hospital, a new market, a new month. My work tests whether machine learning still holds up there, and how to fix it when it doesn&rsquo;t.</p>
   <nav class="links">
     <a href="https://github.com/Nayeem-Agadi">GitHub</a>
     <a href="https://www.linkedin.com/in/mohammed-nayeem-agadi">LinkedIn</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
   </nav>
 </header>
 
-<section id="about">
-  <p>I build and evaluate clinical prediction models, with a focus on whether they still work when they move to a new hospital. My recent work asks how well an ICU acute kidney injury model transfers between hospitals and how much local data it takes to recalibrate it.</p>
-  <p>I hold an MSc in Business Analytics from Queen&rsquo;s University Belfast. Before that I worked for two years as a business intelligence and business analyst in industry. I am applying for PhD study starting in 2027.</p>
-</section>
-
-<section id="interests">
-  <h2>Research interests</h2>
+<section id="interests" class="reveal">
+  <h2>Interests</h2>
   <ul class="tags">
-    <li>Clinical prediction models</li>
-    <li>External validation and transportability</li>
-    <li>Calibration and model updating</li>
-    <li>Explainable machine learning</li>
-    <li>NLP for clinical text</li>
-    <li>Reporting standards (TRIPOD+AI)</li>
+    <li class="hot">Machine learning</li>
+    <li class="hot">Deep learning</li>
+    <li class="hot">Agentic AI</li>
+    <li class="hot">Agentic machine learning</li>
+    <li>Model validation and calibration</li>
+    <li>Explainable AI</li>
+    <li>Clinical prediction</li>
+    <li>NLP</li>
   </ul>
 </section>
 
-<section id="news">
-  <h2>News</h2>
-  <table class="news">
-    <tr><td>Dec 2026</td><td>Code, analysis plan and fitted models for the AKI transportability study released on <a href="https://github.com/Nayeem-Agadi/aki-icu-transport">GitHub</a>.</td></tr>
-    <tr><td>Sep 2026</td><td>Released a production-planning optimiser (R, MILP) for a UK manufacturer.</td></tr>
-    <tr><td>Dec 2024</td><td>Completed MSc Business Analytics, Queen&rsquo;s University Belfast.</td></tr>
-  </table>
+<section id="now">
+  <h2>Now</h2>
+  <ul class="now">
+    <li><span class="dot"></span>Writing up a two-hospital study of how ICU kidney-injury models transfer, for journal submission.</li>
+    <li><span class="dot"></span>Building <strong>autolab</strong>, an agentic experiment loop: an AI agent proposes changes to a model, a locked evaluator scores them, and only changes that beat the noise survive.</li>
+  </ul>
+  <figure class="loop reveal" aria-label="Diagram of the autolab agent loop: propose, run, score, keep or revert.">
+    <svg viewBox="0 0 520 210" role="img">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+      <path class="edge" d="M150,52 L250,52" marker-end="url(#ah)"/>
+      <path class="edge" d="M350,52 L410,52 Q440,52 440,82 L440,118 Q440,148 410,148 L350,148" marker-end="url(#ah)"/>
+      <path class="edge" d="M250,148 L150,148" marker-end="url(#ah)"/>
+      <path class="edge" d="M90,128 L90,72" marker-end="url(#ah)"/>
+      <g class="step" data-i="0"><rect x="30" y="32" width="120" height="40" rx="8"/><text x="90" y="57">1 · Propose</text></g>
+      <g class="step" data-i="1"><rect x="250" y="32" width="100" height="40" rx="8"/><text x="300" y="57">2 · Run</text></g>
+      <g class="step" data-i="2"><rect x="250" y="128" width="100" height="40" rx="8"/><text x="300" y="153">3 · Score</text></g>
+      <g class="step" data-i="3"><rect x="30" y="128" width="120" height="40" rx="8"/><text x="90" y="153">4 · Keep / revert</text></g>
+      <circle id="token" r="6" cx="150" cy="52"/>
+    </svg>
+    <figcaption><span id="loopnote">An LLM agent proposes one change to the model.</span><br><sub>How autolab works: the runner, not the agent, decides what survives.</sub></figcaption>
+  </figure>
 </section>
 
 <section id="research">
   <h2>Research</h2>
 
-  <article class="pub">
+  <article class="pub featured">
     <img src="assets/img/aki_calibration.png" alt="Calibration curves of the gradient boosting model in the receiving hospital, as trained and after local recalibration, for both directions of transfer.">
     <div>
       <h3>Transportability of machine-learning models for acute kidney injury in the intensive care unit: a two-way external validation and local recalibration study</h3>
@@ -62,45 +78,96 @@
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/blob/main/PROTOCOL.md">Analysis plan</a>
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/tree/main/models">Models</a>
       </p>
+      <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Fixing them takes 1,000&ndash;2,000 local patients.</p>
       <details>
         <summary>Abstract</summary>
         <p>Using open data from two US hospital systems (PhysioNet/CinC Challenge 2019, n = 24,648), models predicted creatinine-defined KDIGO AKI in ICU hours 13&ndash;36 from data in hours 1&ndash;12. Each model was trained in one hospital and tested unchanged in the other, in both directions. Gradient boosting reached external AUROCs of 0.797 and 0.777, modest gains over creatinine alone. Discrimination transferred, but calibration did not: risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, only 25&ndash;31% of recalibrations met a pre-specified stability criterion. Hospitals adopting an external AKI model should plan recalibration on about 1,000&ndash;2,000 local patients and monitor calibration after deployment.</p>
       </details>
     </div>
   </article>
+  <div class="stats">
+    <div><b>24,648</b><span>ICU patients</span></div>
+    <div><b>2</b><span>hospitals, both directions</span></div>
+    <div><b>0.797</b><span>external AUROC</span></div>
+    <div><b>1,000+</b><span>local patients to recalibrate</span></div>
+  </div>
+
+  <div class="playground reveal">
+    <div class="pg-head"><b>Try it:</b> how many local patients does a hospital need to recalibrate the model?</div>
+    <div class="pg-controls">
+      <input type="range" id="nslider" min="0" max="3" step="1" value="1" aria-label="Number of local patients">
+      <output id="nval">500 patients</output>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>A &rarr; B, strict</span><i><em id="b0"></em></i><b id="v0"></b></div>
+      <div class="bar"><span>A &rarr; B, loose</span><i><em id="b1"></em></i><b id="v1"></b></div>
+      <div class="bar"><span>B &rarr; A, strict</span><i><em id="b2"></em></i><b id="v2"></b></div>
+      <div class="bar"><span>B &rarr; A, loose</span><i><em id="b3"></em></i><b id="v3"></b></div>
+    </div>
+    <p class="pg-foot">Share of 200 recalibrations that came out stable. Strict: calibration-in-the-large within &plusmn;0.1 and slope 0.9&ndash;1.1. Loose: &plusmn;0.2 and 0.8&ndash;1.2. Real results from the study (Table 3).</p>
+  </div>
 
   <article class="pub">
     <div class="noimg">
       <h3>Explainable financial sentiment spillover with transformer language models</h3>
       <p class="authors"><strong>Nayeem Agadi</strong></p>
       <p class="venue">MSc dissertation, Queen&rsquo;s University Belfast, 2024</p>
-      <p class="desc">FinBERT and RoBERTa sentiment signals fed into LSTM and Temporal Fusion Transformer forecasts, with SHAP to explain which signals drive predictions.</p>
+      <p class="desc">FinBERT and RoBERTa sentiment signals fed into LSTM and Temporal Fusion Transformer forecasts, with SHAP to explain which signals drive the predictions.</p>
     </div>
   </article>
 </section>
 
-<section id="projects">
+<section id="projects" class="reveal">
   <h2>Projects</h2>
+  <p class="hint">Click a project to open its lab.</p>
   <div class="cards">
-    <a class="card" href="https://github.com/Nayeem-Agadi/aki-icu-transport">
+    <button class="card" data-lab="aki">
+      <span class="kicker">Healthcare ML</span>
       <h3>AKI model transportability</h3>
-      <p>Two-way external validation, calibration, decision curves, SHAP and a recalibration sample-size study. Follows TRIPOD+AI.</p>
-      <span class="stack">Python &middot; scikit-learn &middot; SHAP</span>
-    </a>
-    <a class="card" href="https://github.com/Nayeem-Agadi/production-planning-optimiser">
+      <p>Two-way external validation, calibration, decision curves, SHAP and a recalibration sample-size study. Reported to TRIPOD+AI.</p>
+      <span class="stack">Python &middot; scikit-learn &middot; SHAP</span><span class="open">open lab &rarr;</span>
+    </button>
+    <button class="card" data-lab="milp">
+      <span class="kicker">Optimisation</span>
       <h3>Production planning optimiser</h3>
-      <p>Demand forecast and capacitated lot-sizing MILP over 1.25M order lines; an 18-month plan 6.19% cheaper than lot-for-lot.</p>
-      <span class="stack">R &middot; ompr &middot; HiGHS</span>
-    </a>
-    <a class="card" href="https://github.com/Nayeem-Agadi/emotion-analysis-modernised">
+      <p>Demand forecast and capacitated lot-sizing MILP on a simulated 1.25M-line ERP extract. The 18-month plan is 6.19% cheaper than lot-for-lot.</p>
+      <span class="stack">R &middot; ompr &middot; HiGHS</span><span class="open">open lab &rarr;</span>
+    </button>
+    <button class="card" data-lab="absa">
+      <span class="kicker">NLP &middot; deep learning</span>
       <h3>Emotion analysis of reviews</h3>
-      <p>Seven-class emotion classification and aspect-based sentiment for brand reviews, modernised with DeBERTa-v3 and LoRA.</p>
-      <span class="stack">Python &middot; Transformers &middot; PEFT</span>
-    </a>
+      <p>Seven-class emotion classification and aspect-based sentiment for brand reviews, rebuilt with DeBERTa-v3 and LoRA fine-tuning.</p>
+      <span class="stack">Python &middot; Transformers &middot; PEFT</span><span class="open">open lab &rarr;</span>
+    </button>
+    <button class="card" data-lab="gate">
+      <span class="kicker">Agentic ML &middot; in progress</span>
+      <h3>autolab</h3>
+      <p>An agent proposes changes to a model; a locked evaluator and a statistical noise gate decide what survives.</p>
+      <span class="stack">Python &middot; LLM agents &middot; uv</span><span class="open">open lab &rarr;</span>
+    </button>
   </div>
+
+<dialog id="lab" aria-labelledby="labtitle">
+  <div class="labbar"><span class="lights"><i></i><i></i><i></i></span><code id="labpath">~/lab</code><button class="x" aria-label="Close">&times;</button></div>
+  <div class="labbody">
+    <h3 id="labtitle"></h3>
+    <div id="labroot"></div>
+    <p class="labfoot" id="labfoot"></p>
+  </div>
+</dialog>
 </section>
 
-<section id="education">
+<section id="toolkit" class="reveal">
+  <h2>Toolkit</h2>
+  <dl class="toolkit">
+    <dt>Data</dt><dd>Python &middot; R &middot; SQL &middot; Power BI</dd>
+    <dt>ML and DL</dt><dd>scikit-learn &middot; PyTorch &middot; Hugging Face Transformers &middot; PEFT/LoRA &middot; SHAP</dd>
+    <dt>Methods</dt><dd>External validation &middot; calibration &middot; decision curves &middot; bootstrap inference &middot; mixed-integer optimisation</dd>
+    <dt>Agents</dt><dd>Claude Code &middot; agentic experiment loops (autolab) &middot; multi-agent orchestration: parallel worker swarms and LLM councils &middot; tool use via the Model Context Protocol (MCP)</dd>
+  </dl>
+</section>
+
+<section id="education" class="reveal">
   <h2>Education</h2>
   <table class="cv">
     <tr><td>2023&ndash;2024</td><td><strong>MSc Business Analytics</strong>, Queen&rsquo;s University Belfast</td></tr>
@@ -115,9 +182,11 @@
 </section>
 
 <footer>
-  <p>&copy; 2026 Nayeem Agadi &middot; Last updated December 2026</p>
+  <p>&copy; 2026 Nayeem Agadi &middot; Built by hand in plain HTML and CSS.</p>
 </footer>
 
 </main>
+<script src="assets/main.js" defer></script>
+<script src="assets/labs.js" defer></script>
 </body>
 </html>
