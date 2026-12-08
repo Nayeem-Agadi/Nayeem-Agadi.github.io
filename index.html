@@ -30,6 +30,7 @@
   <nav class="links">
     <a class="btn" href="https://github.com/Nayeem-Agadi"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/mohammed-nayeem-agadi"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.84 12.24V6.17H2.44v7.22h2.4zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>LinkedIn</a>
+    <a class="btn" href="paper/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 0h7l4 4v11a1 1 0 01-1 1H3a1 1 0 01-1-1V1a1 1 0 011-1zm6.5 1.5V5H13zM4.5 7.5v1h7v-1zm0 2.5v1h7v-1zm0 2.5v1h5v-1z"/></svg>Research paper</a>
     <a class="btn ghost" href="#research">Research <span aria-hidden="true">&darr;</span></a>
     <a class="btn ghost" href="#projects">Projects <span aria-hidden="true">&darr;</span></a>
   </nav>
@@ -86,14 +87,16 @@
   <h2>Research</h2>
 
   <article class="pub featured">
-    <img src="assets/img/aki_calibration.png" alt="Calibration curves of the gradient boosting model in the receiving hospital, as trained and after local recalibration, for both directions of transfer.">
+    <a href="paper/"><img src="assets/img/aki_calibration.png" alt="Calibration curves of the gradient boosting model in the receiving hospital, as trained and after local recalibration, for both directions of transfer."></a>
     <div>
-      <h3>Transportability of machine-learning models for acute kidney injury in the intensive care unit: a two-way external validation and local recalibration study</h3>
+      <h3><a href="paper/">Transportability and local recalibration of an intensive care unit acute kidney injury prediction model: a two-way external validation study</a></h3>
       <p class="authors"><strong>Nayeem Agadi</strong></p>
       <p class="buttons">
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport">Code</a>
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/blob/main/PROTOCOL.md">Analysis plan</a>
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/tree/main/models">Models</a>
+        <a class="primary" href="paper/">Research paper</a>
+        <a href="paper/Agadi_2026_AKI_transportability.pdf" download>PDF</a>
       </p>
       <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Most of the error is a difference in AKI rates, so aligning the model to local incidence fixes most of it; a precise full recalibration needed over 2,000 local patients.</p>
       <details>

@@ -237,3 +237,5 @@ main.note p,main.note li{line-height:1.65}
 html{background:var(--bg)}
 body{background:transparent}
 .hero{isolation:isolate}
+.pub .buttons a.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.pub h3 a{color:inherit;text-decoration:none}.pub h3 a:hover{color:var(--accent)}
