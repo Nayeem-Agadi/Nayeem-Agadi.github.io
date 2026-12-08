@@ -32,11 +32,11 @@
       }
       mctx.putImageData(img, 0, 0);
     };
-    let Wt, Bs, epoch, hist, acc;
+    let Wt, Bs, epoch, hist, raw, acc;
     const init = () => {
       Wt = []; Bs = [];
       for (let l = 0; l < NL - 1; l++) { Wt.push(Array.from({ length: L[l + 1] }, () => Array.from({ length: L[l] }, () => gauss() * Math.sqrt(1 / L[l])))); Bs.push(Array(L[l + 1]).fill(0)); }
-      epoch = 0; hist = []; acc = 0;
+      epoch = 0; hist = []; raw = []; acc = 0;
       if (typeof paintMap === "function" && Wt.length) try { paintMap(); } catch (e) {}
     };
     const forward = (x) => {
@@ -92,7 +92,7 @@
     const finishCycle = () => {
       const r = step(0.15); epoch++;
       lossEMA = lossEMA == null ? r.loss : 0.8 * lossEMA + 0.2 * r.loss; acc = acc ? 0.8 * acc + 0.2 * r.acc : r.acc;
-      hist.push(lossEMA); if (hist.length > 70) hist.shift();
+      hist.push(lossEMA); if (hist.length > 70) hist.shift(); raw.push(r.loss); if (raw.length > 70) raw.shift();
       if (epoch > 120) { init(); seen.length = 0; }
       paintMap(); newCycle();
     };
@@ -185,16 +185,17 @@
       ctx.fillStyle = muted;
       const hud = `step ${String(epoch).padStart(3, "0")}  loss ${(lossEMA ?? 1.1).toFixed(3)}  acc ${(acc * 100).toFixed(0)}%`;
       ctx.fillText(hud, x0, H - 10);
-      const sx = x0 + ctx.measureText(hud).width + 14, sw = Math.min(150, W - 10 - sx), sh = 16, sy = H - 24;
-      if (sw > 30) {
+      const sx = x0 + ctx.measureText(hud).width + 14, sw = Math.min(160, W - 10 - sx), sh = 22, sy = H - 30;
+      if (sw > 30 && raw.length > 1) {
+        /* raw mini-batch loss (noisy, like a real training curve) with its moving average */
+        const all = raw.concat(hist), lo = Math.min(...all), hi = Math.max(...all), span = Math.max(hi - lo, 0.05);
+        const X = (i) => sx + sw * i / Math.max(raw.length - 1, 12), Y = (v) => sy + 2 + (sh - 4) * (1 - (v - lo) / span);
+        const g = ctx.createLinearGradient(0, sy, 0, sy + sh); g.addColorStop(0, col(1, 0.22)); g.addColorStop(1, col(1, 0));
+        ctx.beginPath(); raw.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.lineTo(X(raw.length - 1), sy + sh); ctx.lineTo(X(0), sy + sh); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.1; ctx.lineJoin = "round"; ctx.beginPath(); raw.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke();
+        ctx.strokeStyle = red(0.75); ctx.lineWidth = 1; ctx.setLineDash([3, 2]); ctx.beginPath(); hist.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke(); ctx.setLineDash([]);
+        const lx = X(raw.length - 1), ly = Y(raw[raw.length - 1]); ctx.fillStyle = css("--accent"); ctx.beginPath(); ctx.arc(lx, ly, 2 + fresh * 1.5, 0, 7); ctx.fill();
         ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx, sy + sh + 0.5); ctx.lineTo(sx + sw, sy + sh + 0.5); ctx.stroke();
-        if (hist.length > 1) {
-          const hm = Math.max(...hist, 0.01), X = (i) => sx + sw * i / Math.max(hist.length - 1, 12), Y = (v) => sy + sh - sh * v / hm;
-          const g = ctx.createLinearGradient(0, sy, 0, sy + sh); g.addColorStop(0, col(1, 0.28)); g.addColorStop(1, col(1, 0));
-          ctx.beginPath(); hist.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.lineTo(X(hist.length - 1), sy + sh); ctx.lineTo(X(0), sy + sh); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
-          ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.3; ctx.beginPath(); hist.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)))); ctx.stroke();
-          const lx = X(hist.length - 1), ly = Y(hist[hist.length - 1]); ctx.fillStyle = css("--accent"); ctx.beginPath(); ctx.arc(lx, ly, 2.2 + fresh * 1.5, 0, 7); ctx.fill();
-        }
       }
       if (visible && !paused) requestAnimationFrame(draw);
     };
