@@ -234,3 +234,6 @@ main.note h2{font-size:1.1rem;margin:1.6rem 0 .3rem}
 main.note p,main.note li{line-height:1.65}
 .linkish{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
 @media (max-width:900px){.topbar{position:static;justify-content:flex-end;margin:.7rem .9rem 0}}
+html{background:var(--bg)}
+body{background:transparent}
+.hero{isolation:isolate}

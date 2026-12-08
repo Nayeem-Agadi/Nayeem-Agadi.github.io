@@ -49,6 +49,16 @@
   </ul>
 </section>
 
+<section id="toolkit" class="reveal">
+  <h2>Toolkit</h2>
+  <dl class="toolkit">
+    <dt>Data</dt><dd>Python &middot; R &middot; SQL &middot; Power BI</dd>
+    <dt>ML and DL</dt><dd>scikit-learn &middot; PyTorch &middot; Hugging Face Transformers &middot; PEFT/LoRA &middot; SHAP</dd>
+    <dt>Methods</dt><dd>External validation &middot; calibration &middot; decision curves &middot; bootstrap inference &middot; mixed-integer optimisation</dd>
+    <dt>Agents</dt><dd>Claude Code &middot; agentic experiment loops (autolab) &middot; multi-agent orchestration: parallel worker swarms and LLM councils &middot; tool use via the Model Context Protocol (MCP)</dd>
+  </dl>
+</section>
+
 <section id="now">
   <h2>Now</h2>
   <ul class="now">
@@ -70,9 +80,6 @@
     </svg>
     <figcaption><span id="loopnote">An LLM agent proposes one change to the model.</span><br><sub>How autolab works: the runner, not the agent, decides what survives.</sub></figcaption>
   </figure>
-  <h3 class="sub-h">autolab ledger</h3>
-  <p class="widget-intro">Every round the agent proposed, and what the noise gate did with it.</p>
-  <div id="autolab-board"></div>
 </section>
 
 <section id="research">
@@ -127,18 +134,6 @@
   </article>
 </section>
 
-<section id="ask" class="reveal">
-  <h2>Ask the paper</h2>
-  <p class="widget-intro">Search the AKI study in plain English. It returns the passages that answer you, word for word.</p>
-  <div id="askpaper"></div>
-</section>
-
-<section id="calibration" class="reveal">
-  <h2>Check your own model</h2>
-  <p class="widget-intro">Paste predicted risks and outcomes from any binary classifier. You get the same calibration checks used in the study, computed in your browser.</p>
-  <div id="calcheck"></div>
-</section>
-
 <section id="projects" class="reveal">
   <h2>Projects</h2>
   <p class="hint">Click a project to open its lab.</p>
@@ -179,6 +174,24 @@
 </dialog>
 </section>
 
+<section id="ledger" class="reveal">
+  <h2>autolab ledger</h2>
+  <p class="widget-intro">Every round the agent proposed, and what the noise gate did with it.</p>
+  <div id="autolab-board"></div>
+</section>
+
+<section id="ask" class="reveal">
+  <h2>Ask the paper</h2>
+  <p class="widget-intro">Search the AKI study in plain English. It returns the passages that answer you, word for word.</p>
+  <div id="askpaper"></div>
+</section>
+
+<section id="calibration" class="reveal">
+  <h2>Check your own model</h2>
+  <p class="widget-intro">Paste predicted risks and outcomes from any binary classifier. You get the same calibration checks used in the study, computed in your browser.</p>
+  <div id="calcheck"></div>
+</section>
+
 <section id="notes" class="reveal">
   <h2>Notes</h2>
   <ul class="notes-list">
@@ -196,16 +209,6 @@
     <li><span class="tag">xai</span>Lundberg &amp; Lee (2017). A unified approach to interpreting model predictions. <i>NeurIPS</i>.<span class="take">SHAP, used to check that both hospitals&rsquo; models lean on the same predictors.</span></li>
     <li><span class="tag">agents</span>Karpathy (2026). autoresearch. <i>GitHub</i>.<span class="take">The keep-or-revert agent loop that autolab builds on.</span></li>
   </ul>
-</section>
-
-<section id="toolkit" class="reveal">
-  <h2>Toolkit</h2>
-  <dl class="toolkit">
-    <dt>Data</dt><dd>Python &middot; R &middot; SQL &middot; Power BI</dd>
-    <dt>ML and DL</dt><dd>scikit-learn &middot; PyTorch &middot; Hugging Face Transformers &middot; PEFT/LoRA &middot; SHAP</dd>
-    <dt>Methods</dt><dd>External validation &middot; calibration &middot; decision curves &middot; bootstrap inference &middot; mixed-integer optimisation</dd>
-    <dt>Agents</dt><dd>Claude Code &middot; agentic experiment loops (autolab) &middot; multi-agent orchestration: parallel worker swarms and LLM councils &middot; tool use via the Model Context Protocol (MCP)</dd>
-  </dl>
 </section>
 
 <section id="education" class="reveal">
