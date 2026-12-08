@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My agent's best idea was noise · Nayeem Agadi</title>
+<meta name="description" content="An AI agent that edits code and keeps whatever scores better will happily keep luck. autolab makes every change beat the noise first.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/palette.css">
+</head>
+<body>
+<main class="note">
+<p class="crumbs"><a href="../">&larr; nayeem-agadi.github.io</a> &middot; <a href="../#notes">notes</a></p>
+<article>
+<p class="meta">December 2026 &middot; 3 min read &middot; agents &middot; autolab &middot; evaluation</p>
+<h1>My agent's best idea was noise</h1>
+<p class="dek">An AI agent that edits code and keeps whatever scores better will happily keep luck. autolab makes every change beat the noise first.</p>
+<p>The idea behind agentic experiment loops is simple. An LLM agent proposes one change to a model, a script trains and scores it, and the change stays if the score improves. Repeat overnight. Karpathy&rsquo;s <em>autoresearch</em> made the pattern popular.</p>
+<h2>The trap</h2>
+<p>&ldquo;Improves&rdquo; is doing a lot of work. Train the same model with a different seed and the score moves. If the loop keeps any change that lands on a lucky seed, it slowly fills up with changes that did nothing. In a toy simulation on this site, a naive keep-if-better rule accepted about 46% of changes that had no effect at all.</p>
+<h2>The gate</h2>
+<p>autolab runs each candidate on several seeds, paired with the current best, and keeps it only if the mean improvement beats a one-sided <em>t</em> bound on the paired differences. Kept changes are then confirmed on a separate split, and a held-out test split is scored only at the end. In the same simulation the gate let through about 4.5% of do-nothing changes, close to the 5% it is designed for.</p>
+<h2>What it caught</h2>
+<p>In a real demo run on scikit-learn&rsquo;s diabetes data, the agent proposed switching to RidgeCV. Over three seeds, RMSE fell by 0.944 on average. The noise bound was 1.029. Discarded. A smaller tweak cut RMSE by 0.040 against a bound of 0.166: also discarded. The run kept nothing, and that is the correct answer for a baseline that is already hard to beat.</p>
+<h2>The other trap</h2>
+<p>The agent once edited the locked evaluator file. The runner checks file hashes, restored the file and refused to score the round. The rule that matters: <strong>the runner decides what survives, never the agent.</strong></p>
+<p>Watch the <a href="../#now">live ledger</a> on the home page.</p>
+</article>
+<footer><p>&copy; 2026 Nayeem Agadi &middot; <button class="linkish" data-open-palette>&#8984;K</button></p></footer>
+</main>
+<script src="../assets/theme.js" defer></script>
+<script src="../assets/palette.js" defer></script>
+</body>
+</html>

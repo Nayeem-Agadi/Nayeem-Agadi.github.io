@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where £70m of savings actually came from · Nayeem Agadi</title>
+<meta name="description" content="An 18-month production plan beat the lot-for-lot method by £70.2m. Almost none of it came from cheaper production.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/palette.css">
+</head>
+<body>
+<main class="note">
+<p class="crumbs"><a href="../">&larr; nayeem-agadi.github.io</a> &middot; <a href="../#notes">notes</a></p>
+<article>
+<p class="meta">December 2026 &middot; 3 min read &middot; optimisation &middot; MILP &middot; operations</p>
+<h1>Where £70m of savings actually came from</h1>
+<p class="dek">An 18-month production plan beat the lot-for-lot method by £70.2m. Almost none of it came from cheaper production.</p>
+<p>I built a capacitated lot-sizing model (a mixed-integer program in R with ompr and HiGHS) for an 18-month production plan, using a generated 1.25-million-line ERP extract for a fictional UK heating manufacturer. The optimised plan cost &pound;1,064.93m against &pound;1,135.16m for the lot-for-lot method: &pound;70.2m, or 6.19%, cheaper.</p>
+<h2>Decompose the headline</h2>
+<table class="cv">
+<tr><td>Backorder penalty</td><td>&minus;&pound;49.05m</td></tr>
+<tr><td>Production</td><td>&minus;&pound;15.85m</td></tr>
+<tr><td>Service shortfall</td><td>&minus;&pound;7.08m</td></tr>
+<tr><td>Overtime</td><td>&minus;&pound;2.64m</td></tr>
+<tr><td>Changeovers</td><td>&minus;&pound;1.72m</td></tr>
+<tr><td>Inventory carrying</td><td>+&pound;6.11m</td></tr>
+</table>
+<p>About 70% of the saving is late-delivery cost avoided. The optimiser carries &pound;6.1m more stock so it can ship on time. The lot-for-lot rule plans one month at a time and cannot see that building early on a shared line beats paying penalties later.</p>
+<h2>So the saving is only as real as the penalty</h2>
+<p>The late-delivery penalty is modelled at 20% of list price per unit per month. That assumption drives the headline. Before anyone relies on &pound;70m, the penalty needs checking against real contracts.</p>
+<h2>The levers that mattered</h2>
+<p>Of the operational levers tested, cutting changeover time and cost by 40% was worth &pound;4.35m. Raising the overtime cap was worth &pound;0.02m: overtime was never the binding constraint.</p>
+<p>The lesson I keep relearning: an optimiser&rsquo;s headline number is a sum of assumptions. Break it apart before you quote it. Try the <a href="../#projects">interactive ledger</a>.</p>
+</article>
+<footer><p>&copy; 2026 Nayeem Agadi &middot; <button class="linkish" data-open-palette>&#8984;K</button></p></footer>
+</main>
+<script src="../assets/theme.js" defer></script>
+<script src="../assets/palette.js" defer></script>
+</body>
+</html>

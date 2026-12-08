@@ -4,26 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayeem Agadi</title>
-<meta name="description" content="Nayeem Agadi: machine learning, deep learning and agentic AI. Models that hold up outside the lab.">
+<meta name="description" content="Nayeem Agadi: Teaching machines to learn, then teaching them humility. Machine learning, deep learning and agentic AI.">
 <meta property="og:title" content="Nayeem Agadi">
 <meta property="og:description" content="Machine learning, deep learning and agentic AI. Models that hold up outside the lab.">
 <meta property="og:image" content="https://nayeem-agadi.github.io/assets/img/aki_calibration.png">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/calcheck.css">
+<link rel="stylesheet" href="assets/askpaper.css">
+<link rel="stylesheet" href="assets/autolab.css">
 </head>
 <body>
+<div class="topbar"><button type="button" data-open-palette aria-label="Open command palette"><kbd>&#8984;K</kbd> commands</button><button type="button" id="themebtn">&#9790; dark</button></div>
 <main>
 
 <header class="hero">
   <canvas id="net" aria-hidden="true"></canvas>
+  <button id="netpause" aria-pressed="false" title="Pause the background animation">&#10074;&#10074; pause</button>
   <p class="prompt"><span class="dollar">$</span> whoami<span class="cursor"></span></p>
   <h1>Nayeem Agadi</h1>
-  <p class="tagline">Data enthusiast. I build models, then try to break them.</p>
+  <p class="tagline">I teach machines to learn, then teach them humility.</p>
+  <p class="codeline"><span class="py">&gt;&gt;&gt;</span> <span class="kw">while</span> curious: build(); break_it(); learn()</p>
   <p class="lede">Most models look brilliant on the data they were trained on. I care about what happens next: a new hospital, a new market, a new month. My work tests whether machine learning still holds up there, and how to fix it when it doesn&rsquo;t.</p>
   <nav class="links">
-    <a href="https://github.com/Nayeem-Agadi">GitHub</a>
-    <a href="https://www.linkedin.com/in/mohammed-nayeem-agadi">LinkedIn</a>
-    <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
+    <a class="btn" href="https://github.com/Nayeem-Agadi"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohammed-nayeem-agadi"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.84 12.24V6.17H2.44v7.22h2.4zM3.64 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>LinkedIn</a>
+    <a class="btn ghost" href="#research">Research <span aria-hidden="true">&darr;</span></a>
+    <a class="btn ghost" href="#projects">Projects <span aria-hidden="true">&darr;</span></a>
   </nav>
 </header>
 
@@ -44,7 +52,7 @@
 <section id="now">
   <h2>Now</h2>
   <ul class="now">
-    <li><span class="dot"></span>Writing up a two-hospital study of how ICU kidney-injury models transfer, for journal submission.</li>
+    <li><span class="dot"></span>Writing up a two-hospital study of how ICU kidney-injury models transfer.</li>
     <li><span class="dot"></span>Building <strong>autolab</strong>, an agentic experiment loop: an AI agent proposes changes to a model, a locked evaluator scores them, and only changes that beat the noise survive.</li>
   </ul>
   <figure class="loop reveal" aria-label="Diagram of the autolab agent loop: propose, run, score, keep or revert.">
@@ -62,6 +70,9 @@
     </svg>
     <figcaption><span id="loopnote">An LLM agent proposes one change to the model.</span><br><sub>How autolab works: the runner, not the agent, decides what survives.</sub></figcaption>
   </figure>
+  <h3 class="sub-h">autolab ledger</h3>
+  <p class="widget-intro">Every round the agent proposed, and what the noise gate did with it.</p>
+  <div id="autolab-board"></div>
 </section>
 
 <section id="research">
@@ -72,16 +83,15 @@
     <div>
       <h3>Transportability of machine-learning models for acute kidney injury in the intensive care unit: a two-way external validation and local recalibration study</h3>
       <p class="authors"><strong>Nayeem Agadi</strong></p>
-      <p class="venue">Manuscript in preparation, 2026</p>
       <p class="buttons">
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport">Code</a>
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/blob/main/PROTOCOL.md">Analysis plan</a>
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport/tree/main/models">Models</a>
       </p>
-      <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Fixing them takes 1,000&ndash;2,000 local patients.</p>
+      <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Most of the error is a difference in AKI rates, so aligning the model to local incidence fixes most of it; a precise full recalibration needed over 2,000 local patients.</p>
       <details>
         <summary>Abstract</summary>
-        <p>Using open data from two US hospital systems (PhysioNet/CinC Challenge 2019, n = 24,648), models predicted creatinine-defined KDIGO AKI in ICU hours 13&ndash;36 from data in hours 1&ndash;12. Each model was trained in one hospital and tested unchanged in the other, in both directions. Gradient boosting reached external AUROCs of 0.797 and 0.777, modest gains over creatinine alone. Discrimination transferred, but calibration did not: risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, only 25&ndash;31% of recalibrations met a pre-specified stability criterion. Hospitals adopting an external AKI model should plan recalibration on about 1,000&ndash;2,000 local patients and monitor calibration after deployment.</p>
+        <p>Using open data from two US hospital systems (PhysioNet/CinC Challenge 2019, n = 24,648), models predicted creatinine-defined KDIGO AKI in ICU hours 13&ndash;36 from data in hours 1&ndash;12. Each model was trained in one hospital and tested unchanged in the other, in both directions. Gradient boosting reached external AUROCs of 0.797 and 0.777, modest gains over creatinine alone. Discrimination transferred, but calibration did not: risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, only 25&ndash;31% of recalibrations met a pre-specified stability criterion. Most miscalibration reflected differing baseline incidence: shifting the intercept to local incidence recovered almost all of the gain of full recalibration, while precise full recalibration needed over 2,000 local patients. Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional, and monitor calibration.</p>
       </details>
     </div>
   </article>
@@ -89,7 +99,7 @@
     <div><b>24,648</b><span>ICU patients</span></div>
     <div><b>2</b><span>hospitals, both directions</span></div>
     <div><b>0.797</b><span>external AUROC</span></div>
-    <div><b>1,000+</b><span>local patients to recalibrate</span></div>
+    <div><b>2,000+</b><span>local patients for a precise recalibration</span></div>
   </div>
 
   <div class="playground reveal">
@@ -115,6 +125,18 @@
       <p class="desc">FinBERT and RoBERTa sentiment signals fed into LSTM and Temporal Fusion Transformer forecasts, with SHAP to explain which signals drive the predictions.</p>
     </div>
   </article>
+</section>
+
+<section id="ask" class="reveal">
+  <h2>Ask the paper</h2>
+  <p class="widget-intro">Search the AKI study in plain English. It returns the passages that answer you, word for word.</p>
+  <div id="askpaper"></div>
+</section>
+
+<section id="calibration" class="reveal">
+  <h2>Check your own model</h2>
+  <p class="widget-intro">Paste predicted risks and outcomes from any binary classifier. You get the same calibration checks used in the study, computed in your browser.</p>
+  <div id="calcheck"></div>
 </section>
 
 <section id="projects" class="reveal">
@@ -148,13 +170,32 @@
   </div>
 
 <dialog id="lab" aria-labelledby="labtitle">
-  <div class="labbar"><span class="lights"><i></i><i></i><i></i></span><code id="labpath">~/lab</code><button class="x" aria-label="Close">&times;</button></div>
+  <div class="labbar"><span class="lights"><i></i><i></i><i></i></span><code id="labpath">~/lab</code><button class="x" aria-label="Close lab">&#10005; Close</button></div>
   <div class="labbody">
     <h3 id="labtitle"></h3>
     <div id="labroot"></div>
     <p class="labfoot" id="labfoot"></p>
   </div>
 </dialog>
+</section>
+
+<section id="notes" class="reveal">
+  <h2>Notes</h2>
+  <ul class="notes-list">
+    <li><time>Dec 2026</time><div><a data-note href="notes/miscalibration.html">Your model isn&rsquo;t wrong, your hospital is different</a><p>Most miscalibration across hospitals came from one number: local AKI incidence.</p></div></li>
+    <li><time>Dec 2026</time><div><a data-note href="notes/noise-gate.html">My agent&rsquo;s best idea was noise</a><p>Why an agentic experiment loop needs a statistical gate, and what autolab&rsquo;s caught.</p></div></li>
+    <li><time>Dec 2026</time><div><a data-note href="notes/milp-70m.html">Where &pound;70m of savings actually came from</a><p>Decomposing an optimiser&rsquo;s headline number into the assumptions behind it.</p></div></li>
+  </ul>
+  <h3 class="sub-h">Reading log</h3>
+  <ul class="readlog">
+    <li><span class="tag">calibration</span>Van Calster et al. (2019). Calibration: the Achilles heel of predictive analytics. <i>BMC Medicine</i>.<span class="take">AUROC is not enough. The checks in my calibration tool come from here.</span></li>
+    <li><span class="tag">validation</span>Riley et al. (2021). Minimum sample size for external validation of a clinical prediction model with a binary outcome. <i>Statistics in Medicine</i>.<span class="take">How many patients you need before a validation means anything.</span></li>
+    <li><span class="tag">validation</span>Debray et al. (2015). A new framework to enhance the interpretation of external validation studies of clinical prediction models. <i>J Clin Epidemiol</i>.<span class="take">Is the new hospital a reproduction or a transport? Case mix decides.</span></li>
+    <li><span class="tag">reporting</span>Collins et al. (2024). TRIPOD+AI statement. <i>BMJ</i>.<span class="take">The checklist the AKI study reports against.</span></li>
+    <li><span class="tag">decisions</span>Vickers &amp; Elkin (2006). Decision curve analysis. <i>Medical Decision Making</i>.<span class="take">Would anyone be better off using the model? Net benefit answers that.</span></li>
+    <li><span class="tag">xai</span>Lundberg &amp; Lee (2017). A unified approach to interpreting model predictions. <i>NeurIPS</i>.<span class="take">SHAP, used to check that both hospitals&rsquo; models lean on the same predictors.</span></li>
+    <li><span class="tag">agents</span>Karpathy (2026). autoresearch. <i>GitHub</i>.<span class="take">The keep-or-revert agent loop that autolab builds on.</span></li>
+  </ul>
 </section>
 
 <section id="toolkit" class="reveal">
@@ -176,7 +217,7 @@
   </table>
   <h2>Experience</h2>
   <table class="cv">
-    <tr><td>2022&ndash;2023</td><td><strong>Business Intelligence Analyst</strong>, SJ Innovation</td></tr>
+    <tr><td>2022&ndash;2023</td><td><strong>Data Analyst</strong>, SJ Innovation</td></tr>
     <tr><td>2021&ndash;2022</td><td><strong>Business Analyst</strong>, Sagar Feeds (food manufacturing)</td></tr>
   </table>
 </section>
@@ -188,5 +229,10 @@
 </main>
 <script src="assets/main.js" defer></script>
 <script src="assets/labs.js" defer></script>
+<script src="assets/theme.js" defer></script>
+<script src="assets/palette.js" defer></script>
+<script src="assets/calcheck.js" defer></script>
+<script src="assets/askpaper.js" defer></script>
+<script src="assets/autolab.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your model isn't wrong, your hospital is different · Nayeem Agadi</title>
+<meta name="description" content="Most of the miscalibration I found when moving an ICU kidney-injury model between hospitals came from one number: how common AKI is in each place.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/palette.css">
+</head>
+<body>
+<main class="note">
+<p class="crumbs"><a href="../">&larr; nayeem-agadi.github.io</a> &middot; <a href="../#notes">notes</a></p>
+<article>
+<p class="meta">December 2026 &middot; 3 min read &middot; calibration &middot; external validation</p>
+<h1>Your model isn't wrong, your hospital is different</h1>
+<p class="dek">Most of the miscalibration I found when moving an ICU kidney-injury model between hospitals came from one number: how common AKI is in each place.</p>
+<p>I trained models to predict acute kidney injury (AKI) from the first 12 hours of an ICU stay, using open data from two US hospital systems. Then I moved each model to the other hospital, unchanged, and tested it there.</p>
+<h2>Ranking travelled</h2>
+<p>Gradient boosting still sorted patients well in the new hospital: external AUROC 0.797 in one direction and 0.777 in the other. If you only report AUROC, the story ends here and the model looks portable.</p>
+<h2>Risk numbers did not</h2>
+<p>As trained, the model over-predicted in one hospital (observed/expected 0.76) and under-predicted in the other (1.39). Same model, opposite errors. The reason is boring and important: AKI happened in 14.5% of patients in one hospital and 10.1% in the other. A model learns its hospital&rsquo;s base rate along with everything else.</p>
+<h2>The cheap fix does most of the work</h2>
+<p>Shifting only the intercept, so the model&rsquo;s average risk matches local incidence, recovered almost all of the Brier-score gain of a full recalibration: 0.0771 against 0.0768 in one direction, 0.1035 against 0.1033 in the other.</p>
+<h2>The precise fix is expensive</h2>
+<p>A full update of intercept and slope is a different story. With 500 local patients only 25&ndash;31% of repeated recalibrations met a strict stability rule; with 2,000 it was 54&ndash;65%. Pinning the slope down to &plusmn;0.1 needs roughly 2,700&ndash;4,600 patients.</p>
+<h2>What I&rsquo;d tell a hospital</h2>
+<ul>
+<li>Check calibration, not just AUROC.</li>
+<li>Align the model with your own AKI rate first.</li>
+<li>Treat small-sample updates as provisional, and keep monitoring after go-live.</li>
+</ul>
+<p>Try it on your own predictions with the <a href="../#calibration">calibration checker</a>, or <a href="../#research">read the study</a>.</p>
+</article>
+<footer><p>&copy; 2026 Nayeem Agadi &middot; <button class="linkish" data-open-palette>&#8984;K</button></p></footer>
+</main>
+<script src="../assets/theme.js" defer></script>
+<script src="../assets/palette.js" defer></script>
+</body>
+</html>

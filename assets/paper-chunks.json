@@ -1,0 +1,70 @@
+[
+ {
+  "section": "Abstract: Conclusion",
+  "text": "Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional and monitor calibration."
+ },
+ {
+  "section": "Abstract: Discussion",
+  "text": "Discrimination transferred between hospitals, but calibration did not. Precise recalibration needed over 2,000 local patients, but most miscalibration reflected differing baseline incidence."
+ },
+ {
+  "section": "Abstract: Results",
+  "text": "Of 24,648 patients, 3,051 (12.4%) developed AKI (14.5% and 10.1% by hospital). Gradient boosting achieved external areas under the receiver operating characteristic curve (AUROC) of 0.797 (95% CI 0.783–0.810) and 0.777 (0.766–0.789). This exceeded creatinine alone by 0.031 (0.021–0.041) and 0.054 (0.045–0.064), and was similar to spline logistic regression (difference 0.003, −0.005 to 0.011). As trained, risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). Net benefit exceeded creatinine alone at 10–20% thresholds before and after recalibration. With 500 local patients, 25–31% of recalibrations met a stability criterion; with 2,000, 54–65% did. Shifting the intercept to local incidence recovered almost all of the Brier improvement of full recalibration. Findings were similar for stage ≥2 AKI."
+ },
+ {
+  "section": "Abstract: Materials and Methods",
+  "text": "Using open data from two US hospitals, we predicted creatinine-defined AKI (KDIGO criteria) in ICU hours 13–36 from hours 1–12. Creatinine-only, linear and spline logistic regressions and gradient boosting were trained in one hospital and tested unchanged in the other, in both directions. We assessed discrimination, calibration, net benefit and recalibration on 50–2,000 local patients (200 repetitions each)."
+ },
+ {
+  "section": "Abstract: Objective",
+  "text": "To assess whether an intensive care unit (ICU) acute kidney injury (AKI) prediction model transfers between hospitals, and what local data recalibration needs."
+ },
+ {
+  "section": "TL;DR",
+  "text": "A model trained in one hospital ranks patients well in another hospital, but its risk numbers are wrong there: too high in one direction, too low in the other. Most of that error is a difference in AKI rates between the hospitals, so aligning the model to local incidence fixes most of it. A precise full recalibration needed more than 2,000 local patients, far more than the few hundred often used."
+ },
+ {
+  "section": "TL;DR",
+  "text": "Calibration in the receiving hospital. Red: the model as trained. Green: after recalibration on 500 local patients. The dashed line is perfect calibration."
+ },
+ {
+  "section": "Why this matters",
+  "text": "Acute kidney injury (AKI) is common in intensive care and is linked to longer stays, dialysis and death. Many AKI prediction models have been published, but few are tested outside the hospital that built them. A hospital that adopts a model built elsewhere needs to know two things:"
+ },
+ {
+  "section": "Why this matters",
+  "text": "1. Does it still rank patients correctly? (discrimination) 2. Can its predicted risks be taken at face value? (calibration) If not, how much local data does it take to fix them?"
+ },
+ {
+  "section": "Why this matters",
+  "text": "This study answers both, in both directions, on open data that anyone can download."
+ },
+ {
+  "section": "Key findings",
+  "text": "| Gradient boosting, external hospital (95% CI) | A → B | B → A |\n|---|:---:|:---:|\n| AUROC | 0.797 (0.783–0.810) | 0.777 (0.766–0.789) |\n| AUROC gain over creatinine alone | +0.031 (0.021–0.041) | +0.054 (0.045–0.064) |\n| Calibration-in-the-large, as trained | −0.399 (over-predicts) | +0.431 (under-predicts) |\n| Calibration slope, as trained | 0.881 (0.832–0.931) | 1.095 (1.039–1.156) |\n| Net benefit gain at 10–30% thresholds, per 100 patients | 1.01 (0.76–1.26) | 1.78 (1.56–2.00) |"
+ },
+ {
+  "section": "Key findings",
+  "text": "1. Discrimination travels. Gradient boosting beats creatinine alone in both directions. The margin is real but modest, and a spline logistic regression comes within 0.003 AUROC of it. 2. Calibration does not. As trained, the model over-predicts risk in one hospital (observed/expected 0.76) and under-predicts in the other (1.39). 3. Most of the miscalibration is a base-rate difference. Shifting the intercept to local AKI incidence recovers almost all of the Brier-score gain of full recalibration (0.0771 vs 0.0768 for A → B; 0.1035 vs 0.1033 for B → A). 4. Precise recalibration needs more data than expected. With 500 local patients only 25–31% of recalibrations met a strict stability rule, and 54–65% with 2,000. Estimating the slope to ±0.1 takes about 2,700–4,600 patients. 5. Surgical ICU patients are a weak spot. They have lower AUROC and under-predicted risk in both directions. 6. The result is robust. The gain over creatinine holds in four sensitivity analyses, and the same calibration pattern appears for stage ≥2 AKI (AUROC 0.885 and 0.884)."
+ },
+ {
+  "section": "Key findings",
+  "text": "External AUROC for each model and direction. Decision curves. Net benefit against treat-all and treat-none."
+ },
+ {
+  "section": "Key findings",
+  "text": "How many local patients? Calibration after recalibration on 50 to 2,000 patients, 200 repetitions each. Subgroups. AUROC and calibration by age, sex and ICU type."
+ },
+ {
+  "section": "Key findings",
+  "text": "What drives predictions (SHAP). The last creatinine value contributes most. Models trained in the two hospitals rely on largely the same predictors (rank correlation 0.86)."
+ },
+ {
+  "section": "What a hospital should take from this",
+  "text": "- Expect to recalibrate. A good AUROC from another hospital does not mean the risk numbers are right for your patients. - Start with local incidence. Aligning the model's average risk with your AKI rate fixes most of the miscalibration. - Treat small-sample updates as provisional. A precise full recalibration needed more than 2,000 local patients; keep monitoring calibration after go-live. - Check subgroups. Surgical ICU patients were consistently the hardest group here."
+ },
+ {
+  "section": "Limitations",
+  "text": "- AKI is defined by creatinine only. Urine output and dialysis data are not available, and baseline creatinine comes from ICU values. - 22% of records start after ICU hour 1, so \"hour 12\" means hour 12 of the record. - Patients with no creatinine test in hours 13–36 count as \"no AKI\". Restricting to tested patients does not change the conclusion. - Two hospital systems from one country, with no dates, so temporal drift cannot be assessed. - The analysis plan was written before modelling but not registered. [`PROTOCOL.md`](PROTOCOL.md) lists every deviation."
+ }
+]

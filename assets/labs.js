@@ -34,7 +34,7 @@
       let g = ci ? "" : `<line x1="${x(target)}" y1="8" x2="${x(target)}" y2="128" class="tgt"/>`;
       vals.forEach((v, i) => {
         const y = 28 + i * 40, val = Array.isArray(v) ? v[0] : v;
-        g += `<text x="0" y="${y + 4}" class="lab">${AKI.models[i]}</text>`;
+        g += `<text x="0" y="${y + 4}" class="lab">${AKI.models[i].replace("Logistic regression","Logistic reg.").replace("Gradient boosting","Grad. boosting")}</text>`;
         if (ci) g += `<line x1="${x(v[1])}" y1="${y}" x2="${x(v[2])}" y2="${y}" stroke="${col[i]}" stroke-width="3" class="mv"/>`;
         else g += `<line x1="${x(target)}" y1="${y}" x2="${x(val)}" y2="${y}" stroke="${col[i]}" stroke-width="6" stroke-linecap="round" class="mv"/>`;
         g += `<circle cx="${x(val)}" cy="${y}" r="5" fill="${col[i]}" class="mv"/><text x="${Math.min(x(val) + 8, 290)}" y="${y - 8}" class="num">${val.toFixed(3)}${val > hi ? "&rarr;" : ""}</text>`;
@@ -84,7 +84,7 @@
     let plan = 1;
     const max = Math.max(...COST.slice(1).map((c) => Math.max(c[1], c[2])));
     const ledger = () => {
-      const tot = COST.reduce((a, c) => a + c[plan], 0);
+      const tot = plan === 1 ? 1135.16 : 1064.93;
       $("#ledger").innerHTML = COST.map((c) => {
         const v = c[plan], w = c[0] === "Production" ? 100 : (v / max) * 100;
         return `<div class="row"><span>${c[0]}${c[0] === "Production" ? " <small>(off scale)</small>" : ""}</span><i><em style="width:${w}%" class="${c[0] === "Production" ? "big" : ""}"></em></i><b>£${v.toFixed(2)}m</b></div>`;

@@ -1,0 +1,86 @@
+{
+ "task": "tabular-demo (scikit-learn diabetes regression)",
+ "metric": "rmse",
+ "direction": "lower",
+ "run": "demo",
+ "rounds": [
+  {
+   "round": 0,
+   "time": "2026-11-28T01:39:57+00:00",
+   "verdict": "baseline",
+   "search": [
+    60.81111542229849,
+    61.523292036542536,
+    62.025981255316964
+   ],
+   "confirm": [
+    54.00795076603024,
+    56.294203868508426,
+    53.74082126531256
+   ]
+  },
+  {
+   "round": 1,
+   "time": "2026-11-28T01:39:57+00:00",
+   "hypothesis": "One more tree (51 vs 50); should be noise, testing the gate",
+   "predict": "unsure",
+   "files": [
+    "solution.py"
+   ],
+   "diff_lines": 6,
+   "search": {
+    "candidate": [
+     60.71128696181187,
+     61.59697825986548,
+     61.93170802246786
+    ],
+    "incumbent_mean": 61.45346290471932,
+    "candidate_mean": 61.41332441471507,
+    "k": 3,
+    "mean_improvement": 0.04013849000426006,
+    "se": 0.05693494580525327,
+    "threshold": 0.16625004175133953,
+    "passed": false
+   },
+   "verdict": "discard",
+   "reason": "search improvement +0.0401 did not clear noise threshold 0.1663 (rmse 61.4535 -> 61.4133)",
+   "seconds": 5.4
+  },
+  {
+   "round": 2,
+   "time": "2026-11-28T01:40:03+00:00",
+   "hypothesis": "Diabetes data is close to linear with only 221 training rows; regularised linear model should beat a 50-tree forest",
+   "predict": "better",
+   "files": [
+    "solution.py"
+   ],
+   "diff_lines": 8,
+   "search": {
+    "candidate": [
+     60.50924425632858,
+     60.50924425632858,
+     60.50924425632858
+    ],
+    "incumbent_mean": 61.45346290471932,
+    "candidate_mean": 60.50924425632858,
+    "k": 3,
+    "mean_improvement": 0.944218648390752,
+    "se": 0.3524352558968825,
+    "threshold": 1.0291109472188968,
+    "passed": false
+   },
+   "verdict": "discard",
+   "reason": "search improvement +0.9442 did not clear noise threshold 1.0291 (rmse 61.4535 -> 60.5092)",
+   "seconds": 6.5,
+   "prediction_held": false
+  },
+  {
+   "round": null,
+   "time": "2026-11-28T01:40:10+00:00",
+   "verdict": "tamper",
+   "files": [
+    "evaluate.py"
+   ]
+  }
+ ]
+}
