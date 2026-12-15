@@ -1,23 +1,23 @@
 [
  {
   "section": "Abstract: Conclusion",
-  "text": "Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional and monitor calibration."
+  "text": "Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional, use uncertainty that holds for patients with AKI, and monitor calibration by subgroup."
  },
  {
   "section": "Abstract: Discussion",
-  "text": "Discrimination transferred between hospitals, but calibration did not. Precise recalibration needed over 2,000 local patients, but most miscalibration reflected differing baseline incidence."
+  "text": "Discrimination transferred between hospitals, but calibration did not, mainly because baseline incidence differed. A trustworthy alert had to defer about half of patients, and older patients were served less well."
  },
  {
   "section": "Abstract: Results",
-  "text": "Of 24,648 patients, 3,051 (12.4%) developed AKI (14.5% and 10.1% by hospital). Gradient boosting achieved external areas under the receiver operating characteristic curve (AUROC) of 0.797 (95% CI 0.783–0.810) and 0.777 (0.766–0.789). This exceeded creatinine alone by 0.031 (0.021–0.041) and 0.054 (0.045–0.064), and was similar to spline logistic regression (difference 0.003, −0.005 to 0.011). As trained, risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). Net benefit exceeded creatinine alone at 10–20% thresholds before and after recalibration. With 500 local patients, 25–31% of recalibrations met a stability criterion; with 2,000, 54–65% did. Shifting the intercept to local incidence recovered almost all of the Brier improvement of full recalibration. Findings were similar for stage ≥2 AKI."
+  "text": "Of 24,648 patients, 3,051 (12.4%) developed AKI (14.5% and 10.1% by hospital). Gradient boosting achieved external areas under the receiver operating characteristic curve (AUROC) of 0.797 (95% CI 0.783–0.810) and 0.777 (0.766–0.789), exceeding creatinine alone by 0.031 (0.021–0.041) and 0.054 (0.045–0.064) and similar to spline logistic regression. As trained, risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, 25–31% of recalibrations met a stability criterion; shifting the intercept to local incidence recovered almost all of the Brier improvement. Standard conformal sets covered 26% and 31% of AKI patients against a 90% target; class-conditional sets covered 91.7% and 90.8% but deferred about half of patients to clinicians. A sceptical prior stabilised recalibration with few local patients. Patients aged 75 or over had lower sensitivity in both directions."
  },
  {
   "section": "Abstract: Materials and Methods",
-  "text": "Using open data from two US hospitals, we predicted creatinine-defined AKI (KDIGO criteria) in ICU hours 13–36 from hours 1–12. Creatinine-only, linear and spline logistic regressions and gradient boosting were trained in one hospital and tested unchanged in the other, in both directions. We assessed discrimination, calibration, net benefit and recalibration on 50–2,000 local patients (200 repetitions each)."
+  "text": "Using open data from two US hospitals, we predicted creatinine-defined AKI (KDIGO criteria) in ICU hours 13–36 from hours 1–12. Creatinine-only, linear and spline logistic regressions and gradient boosting were trained in one hospital and tested unchanged in the other, in both directions. We assessed discrimination, calibration, net benefit, recalibration on 50–2,000 local patients, and deployment safeguards: conformal prediction sets, Bayesian recalibration, and equity and hidden-subgroup audits."
  },
  {
   "section": "Abstract: Objective",
-  "text": "To assess whether an intensive care unit (ICU) acute kidney injury (AKI) prediction model transfers between hospitals, and what local data recalibration needs."
+  "text": "To assess whether an intensive care unit (ICU) acute kidney injury (AKI) prediction model transfers between hospitals, what local data recalibration needs, and which safeguards make it fit for use."
  },
  {
   "section": "TL;DR",
@@ -66,5 +66,17 @@
  {
   "section": "Limitations",
   "text": "- AKI is defined by creatinine only. Urine output and dialysis data are not available, and baseline creatinine comes from ICU values. - 22% of records start after ICU hour 1, so \"hour 12\" means hour 12 of the record. - Patients with no creatinine test in hours 13–36 count as \"no AKI\". Restricting to tested patients does not change the conclusion. - Two hospital systems from one country, with no dates, so temporal drift cannot be assessed. - The analysis plan was written before modelling but not registered. [`PROTOCOL.md`](PROTOCOL.md) lists every deviation."
+ },
+ {
+  "section": "Deployment safeguards",
+  "text": "Standard conformal prediction sets covered only 26% and 31% of AKI patients against a 90% target. Class-conditional (Mondrian) sets fixed this, covering 91.7% and 90.8%, but sent about half of patients (49% and 53%) to clinician review. Cleared patients had 2.3% and 4.1% AKI; flagged patients 35.0% and 43.1%."
+ },
+ {
+  "section": "Deployment safeguards",
+  "text": "A sceptical Bayesian prior centred on no update kept recalibration stable with few local patients: with 50 patients the slope ranged 0.73 to 1.16 against 0.09 to 2.69 for standard recalibration (A to B). Neither method gave reliably stable calibration even with 1,000 patients."
+ },
+ {
+  "section": "Deployment safeguards",
+  "text": "Patients aged 75 or over had lower sensitivity at a 20% risk threshold in both directions (-0.108 and -0.059). A hidden-subgroup search confirmed an under-predicted group of surgical ICU patients with low blood pressure (observed AKI 28.5% against predicted 16.1%). Prediction-powered inference gave valid AKI counts with 12 to 17% fewer labelled patients."
  }
 ]

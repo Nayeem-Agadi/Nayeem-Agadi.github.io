@@ -89,7 +89,7 @@
   <article class="pub featured">
     <a href="paper/"><img src="assets/img/aki_calibration.png" alt="Calibration curves of the gradient boosting model in the receiving hospital, as trained and after local recalibration, for both directions of transfer."></a>
     <div>
-      <h3><a href="paper/">Transportability and local recalibration of an intensive care unit acute kidney injury prediction model: a two-way external validation study</a></h3>
+      <h3><a href="paper/">Transportability, local recalibration and deployment safeguards for an intensive care unit acute kidney injury prediction model: a two-way external validation study</a></h3>
       <p class="authors"><strong>Nayeem Agadi</strong></p>
       <p class="buttons">
         <a href="https://github.com/Nayeem-Agadi/aki-icu-transport">Code</a>
@@ -98,10 +98,10 @@
         <a class="primary" href="paper/">Research paper</a>
         <a href="paper/Agadi_2026_AKI_transportability.pdf" download>PDF</a>
       </p>
-      <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Most of the error is a difference in AKI rates, so aligning the model to local incidence fixes most of it; a precise full recalibration needed over 2,000 local patients.</p>
+      <p class="tldr"><b>TL;DR</b> The model ranks patients well in a new hospital, but its risk numbers are off. Most of the error is a difference in AKI rates, so aligning the model to local incidence fixes most of it; a precise full recalibration needed over 2,000 local patients. An alert with honest uncertainty for AKI patients had to send about half of patients to clinician review.</p>
       <details>
         <summary>Abstract</summary>
-        <p>Using open data from two US hospital systems (PhysioNet/CinC Challenge 2019, n = 24,648), models predicted creatinine-defined KDIGO AKI in ICU hours 13&ndash;36 from data in hours 1&ndash;12. Each model was trained in one hospital and tested unchanged in the other, in both directions. Gradient boosting reached external AUROCs of 0.797 and 0.777, modest gains over creatinine alone. Discrimination transferred, but calibration did not: risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, only 25&ndash;31% of recalibrations met a pre-specified stability criterion. Most miscalibration reflected differing baseline incidence: shifting the intercept to local incidence recovered almost all of the gain of full recalibration, while precise full recalibration needed over 2,000 local patients. Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional, and monitor calibration.</p>
+        <p>Using open data from two US hospital systems (PhysioNet/CinC Challenge 2019, n = 24,648), models predicted creatinine-defined KDIGO AKI in ICU hours 13&ndash;36 from data in hours 1&ndash;12. Each model was trained in one hospital and tested unchanged in the other, in both directions. Gradient boosting reached external AUROCs of 0.797 and 0.777, modest gains over creatinine alone. Discrimination transferred, but calibration did not: risk was over-predicted in one direction (observed/expected 0.76) and under-predicted in the other (1.39). With 500 local patients, only 25&ndash;31% of recalibrations met a pre-specified stability criterion. Most miscalibration reflected differing baseline incidence: shifting the intercept to local incidence recovered almost all of the gain of full recalibration, while precise full recalibration needed over 2,000 local patients. Class-conditional conformal sets covered 91.7% and 90.8% of AKI patients against a 90% target, but sent about half of patients to clinician review; a sceptical Bayesian prior kept small-sample recalibration stable; patients aged 75 or over had lower sensitivity in both directions. Hospitals adopting an external AKI model should at least align it with local incidence, treat small-sample updates as provisional, use uncertainty that holds for patients with AKI, and monitor calibration by subgroup.</p>
       </details>
     </div>
   </article>
@@ -144,7 +144,7 @@
     <button class="card" data-lab="aki">
       <span class="kicker">Healthcare ML</span>
       <h3>AKI model transportability</h3>
-      <p>Two-way external validation, calibration, decision curves, SHAP and a recalibration sample-size study. Reported to TRIPOD+AI.</p>
+      <p>Two-way external validation, calibration, decision curves, SHAP, a recalibration sample-size study and deployment safeguards (conformal sets, Bayesian recalibration, equity audit). Reported to TRIPOD+AI.</p>
       <span class="stack">Python &middot; scikit-learn &middot; SHAP</span><span class="open">open lab &rarr;</span>
     </button>
     <button class="card" data-lab="milp">
